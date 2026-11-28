@@ -1,0 +1,11 @@
+{
+  "version": "2.0 Community Build",
+  "name": "Sample animation",
+  "fps": 30,
+  "custom_metadata": {"must_survive": true},
+  "objects": [
+    {"id": "hero", "name": "Hero", "skin": "hero.png", "keyframes": [{"frame": 0, "position": [0, 0, 0]}]}
+  ],
+  "cameras": [{"id": "main", "fov": 70}],
+  "unknown_plugin_data": {"opaque": [1, 2, 3]}
+}

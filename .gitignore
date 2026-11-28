@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mineimator_ai_backups/
+*.miproject.mineimator-ai.lock
+.mineimator_ai_server.json
+.mineimator_ai_bridge.json
+*.mineimator-ai.tmp
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
