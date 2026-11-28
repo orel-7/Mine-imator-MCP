@@ -44,6 +44,67 @@ scripts/              lightweight status helper
 
 ## Setup and start
 
+### 1. Download and install
+
+You need **Windows**, **Python 3.10 or newer**, and **Mine-imator**. Download this repository with **Code → Download ZIP** on GitHub, extract it, then open the extracted folder. You can also clone it with Git if you use Git already.
+
+### 2. Start the desktop bridge
+
+Double-click `open-bridge.bat`.
+
+1. In **Mine-imator AI Bridge**, click **Choose folder…**.
+2. Select the folder that contains your Mine-imator projects (for example, `C:\Users\YourName\Mine-imator\Projects`).
+3. Click **Enable MCP**.
+
+The app will list the projects it found. Only `.miproject` files under this approved folder are visible to the AI. Click **Disable** whenever you want to remove access.
+
+### 3. Connect Codex, Claude Code, or Cursor
+
+This bridge works with AI coding tools that support local stdio MCP servers, including **Codex**, **Claude Code**, and **Cursor**. Replace `C:/path/to/Mine-imator-MCP` with the folder where you extracted this repository.
+
+**Codex** — run this in a terminal:
+
+```powershell
+codex mcp add mineimator -- "C:/path/to/Mine-imator-MCP/.venv/Scripts/python.exe" -m mineimator_mcp.cli serve
+```
+
+Then verify it with `codex mcp list`.
+
+**Claude Code** — add a local stdio server from its MCP configuration screen/command, using the command and arguments below. Use `/mcp` in Claude Code to verify that it is connected.
+
+**Cursor** — add this to its MCP configuration (`mcp.json`):
+
+```json
+{
+  "mcpServers": {
+    "mineimator": {
+      "command": "C:/path/to/Mine-imator-MCP/.venv/Scripts/python.exe",
+      "args": ["-m", "mineimator_mcp.cli", "serve"]
+    }
+  }
+}
+```
+
+For Claude Code, use the same `command` and `args` shown in the Cursor JSON. If this is the first launch, run `start.bat` once first. It creates the local Python environment. Your AI client should then show the Mine-imator MCP tools; ask it to call `get_server_status` to confirm the connection.
+
+### 4. Tell the AI what to do
+
+Any AI that supports **MCP tool calling** can use this bridge: choose whichever model you prefer. Begin with one of these prompts:
+
+```text
+Use the Mine-imator MCP. First call list_mineimator_projects, then get_project_overview on the project I choose. Do not edit anything yet; explain the current scene, FPS, cameras, characters, assets, and keyframe ranges.
+```
+
+```text
+Use Mine-imator MCP to create a new project from an empty template in my approved folder. First inspect the template. Then build a 5-second, 30 FPS scene with a character walking along grass toward a log, an eased following camera, and natural walk keyframes. Validate the project before saving, preserve existing fields, and explain every change you made.
+```
+
+```text
+Use Mine-imator MCP. Inspect and validate my selected project first. Import `footsteps.mp3` from my approved folder, inspect the existing audio/resource structure, and safely attach it. Do not guess field names that are not already present in the project.
+```
+
+After the AI reports success, reload or reopen that project in Mine-imator. You can then render the final video from Mine-imator's own **Render** dialog.
+
 Windows PowerShell:
 
 ```powershell
@@ -95,6 +156,17 @@ Point your MCP client at the installed executable:
 
 On non-Windows, use the `.venv/bin/mineimator-mcp` path. The provided start scripts are convenient for a terminal, while MCP clients should invoke the executable directly.
 
+## Recommended AI workflow
+
+1. Enable a project folder in the desktop bridge.
+2. Ask the AI to call `list_mineimator_projects`.
+3. Ask it to call `get_project_overview` and `validate_project` **before** editing.
+4. Ask it to use one `build_scene_plan` transaction for a complete scene.
+5. Review the response, reload the project in Mine-imator, and render there.
+6. If you dislike the result, ask the AI to call `undo_last_change`.
+
+The bridge creates a timestamped backup before every write in `.mineimator_ai_backups/` next to your project.
+
 ## Tools
 
 - `get_project_overview(project_path)`: inspect metadata, candidate containers, structural samples, resources, objects, cameras, lights, and timelines before editing.
@@ -129,6 +201,4 @@ Run tests with:
 
 ## Star History
 
-Replace `<OWNER>/<REPO>` with this repository's GitHub path after publishing.
-
-[![Star History Chart](https://api.star-history.com/svg?repos=<OWNER>/<REPO>&type=Date)](https://www.star-history.com/#<OWNER>/<REPO>&Date)
+[![Star History Chart](https://api.star-history.com/svg?repos=orel-7/Mine-imator-MCP&type=Date)](https://www.star-history.com/#orel-7/Mine-imator-MCP&Date)
